@@ -1,0 +1,6 @@
+{
+  "name": "OrbSip — Fresh Juice with Edible Orbs",
+  "description": "ORBSIP INNOVATION HUB AND VENTURES PRIVATE LIMITED — Fresh fruit juices infused with real pulp and edible popping orbs. Explore flavors, pre-book orders, share feedback, and connect with our Chennai hub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

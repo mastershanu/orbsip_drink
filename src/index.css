@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #f5faf7;
+    color: #0f2920;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Seamless blending for pure wordmark typography on white/light surfaces */
+.blend-on-light {
+  mix-blend-mode: multiply;
+}
+
+/* Smooth GPU-composited animations for OrbSip mascot & botanical accents */
+@keyframes mascotHover {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(-0.8deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(1.1deg);
+  }
+}
+
+@keyframes mascotShadowBreath {
+  0%, 100% {
+    transform: translate3d(-50%, 0, 0) scale(1, 1);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translate3d(-50%, 0, 0) scale(0.76, 0.72);
+    opacity: 0.13;
+  }
+}
+
+@keyframes mascotJumpSquash {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg);
+  }
+  16% {
+    transform: translate3d(0, 10px, 0) scale(1.09, 0.89) rotate(0deg);
+  }
+  42% {
+    transform: translate3d(0, -34px, 0) scale(0.95, 1.07) rotate(-4.5deg);
+  }
+  65% {
+    transform: translate3d(0, -10px, 0) scale(1.03, 0.96) rotate(3deg);
+  }
+  84% {
+    transform: translate3d(0, 4px, 0) scale(1.04, 0.95) rotate(-1.2deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg);
+  }
+}
+
+@keyframes mascotShadowJump {
+  0% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+    opacity: 0.24;
+  }
+  16% {
+    transform: translate3d(-50%, 0, 0) scale(1.14);
+    opacity: 0.30;
+  }
+  42% {
+    transform: translate3d(-50%, 0, 0) scale(0.56);
+    opacity: 0.09;
+  }
+  84% {
+    transform: translate3d(-50%, 0, 0) scale(1.06);
+    opacity: 0.26;
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+    opacity: 0.24;
+  }
+}
+
+@keyframes handOrbPulse {
+  0%, 100% {
+    transform: translate3d(-50%, -50%, 0) scale(0.92);
+    opacity: 0.58;
+  }
+  50% {
+    transform: translate3d(-50%, -50%, 0) scale(1.18);
+    opacity: 0.92;
+  }
+}
+
+@keyframes mascotRipple {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(0.25);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes gentleLeafSwayLeft {
+  0%, 100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes gentleLeafSwayRight {
+  0%, 100% {
+    transform: scaleX(-1) rotate(-2.5deg);
+  }
+  50% {
+    transform: scaleX(-1) rotate(3deg);
+  }
+}
+
+@keyframes softRiseIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-mascot-hover {
+  animation: mascotHover 4.2s ease-in-out infinite;
+}
+
+.animate-mascot-shadow {
+  animation: mascotShadowBreath 4.2s ease-in-out infinite;
+}
+
+.animate-mascot-jump {
+  animation: mascotJumpSquash 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-mascot-shadow-jump {
+  animation: mascotShadowJump 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hand-orb {
+  animation: handOrbPulse 2.4s ease-in-out infinite;
+}
+
+.animate-leaf-sway-left {
+  animation: gentleLeafSwayLeft 6s ease-in-out infinite;
+  transform-origin: top left;
+}
+
+.animate-leaf-sway-right {
+  animation: gentleLeafSwayRight 6.8s ease-in-out infinite;
+  transform-origin: top right;
+}
+
+.animate-soft-rise {
+  animation: softRiseIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mascot-hover,
+  .animate-mascot-shadow,
+  .animate-mascot-jump,
+  .animate-mascot-shadow-jump,
+  .animate-hand-orb,
+  .animate-leaf-sway-left,
+  .animate-leaf-sway-right,
+  .animate-soft-rise {
+    animation: none !important;
+  }
+}
+
+/* Soft botanical light-shade canvas */
+.nature-surface-gradient {
+  background:
+    radial-gradient(60% 45% at 10% 4%, rgba(78, 154, 30, 0.05) 0%, rgba(78, 154, 30, 0) 70%),
+    radial-gradient(50% 45% at 90% 6%, rgba(11, 111, 184, 0.05) 0%, rgba(11, 111, 184, 0) 70%),
+    #fafcfa;
+}
+
+/* Smooth popup, modal, toast, and stepper micro-animations */
+@keyframes popupBackdropIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes popupScaleIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes toastSlideIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes qtyPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-popup-backdrop {
+  animation: popupBackdropIn 220ms ease-out both;
+}
+
+.animate-popup-in {
+  animation: popupScaleIn 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-toast-in {
+  animation: toastSlideIn 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-qty-pop {
+  animation: qtyPop 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-popup-backdrop,
+  .animate-popup-in,
+  .animate-toast-in,
+  .animate-qty-pop {
+    animation: none !important;
+  }
+}
