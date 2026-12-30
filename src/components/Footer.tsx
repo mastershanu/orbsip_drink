@@ -66,8 +66,16 @@ export function Footer({ onNavigate }: FooterProps) {
       </div>
 
       <div className="border-t border-[#0F2920]/7">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-4 text-xs text-[#526E62]">
-          © {new Date().getFullYear()} {COMPANY_INFO.legalName}
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-4 text-xs text-[#526E62] flex flex-wrap items-center justify-between gap-2">
+          <span>© {new Date().getFullYear()} {COMPANY_INFO.legalName}</span>
+          <a
+            href="/sitemap.xml"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#064E83] transition-colors"
+          >
+            Sitemap
+          </a>
         </div>
       </div>
     </footer>

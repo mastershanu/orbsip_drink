@@ -16,7 +16,9 @@ const VALID_PAGES: PageRoute[] = ['home', 'overview', 'prebook', 'feedback', 'co
 
 function getInitialRoute(): PageRoute {
   const hash = window.location.hash.replace('#', '').trim().toLowerCase() as PageRoute;
-  return VALID_PAGES.includes(hash) ? hash : 'home';
+  if (VALID_PAGES.includes(hash)) return hash;
+  const pathSegment = window.location.pathname.replace(/^\/+|\/+$/g, '').trim().toLowerCase() as PageRoute;
+  return VALID_PAGES.includes(pathSegment) ? pathSegment : 'home';
 }
 
 function loadInitialCart(): CartItem[] {
